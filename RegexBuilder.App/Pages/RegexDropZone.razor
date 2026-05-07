@@ -1,0 +1,26 @@
+﻿<div class="flex-grow-1 p-4">
+    <h2>RegEx Workspace</h2>
+    <p class="text-muted">Drag tokens from the left and drop them here.</p>
+
+    <div id="drop-zone" class="border rounded d-flex align-content-start flex-wrap p-3"
+         style="min-height: 150px; width: 100%; border: 2px dashed #007bff !important; background-color: #f0f7ff; cursor: default;">
+    
+        @if (DroppedTokens.Count == 0)
+        {
+            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-secondary" style="pointer-events: none;">
+                Drop items anywhere in this box...
+            </div>
+        }
+        else
+        {
+            @foreach (var token in DroppedTokens)
+            {
+                <div class="badge bg-primary p-2 m-1 shadow-sm" style="font-size: 1rem; cursor: move;">
+                    @token
+                    <button type="button" class="btn-close btn-close-white ms-2"
+                            style="font-size: 0.5rem;" @onclick="() => RemoveToken(token)"></button>
+                </div>
+            }
+        }
+    </div>
+</div>
