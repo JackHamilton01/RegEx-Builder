@@ -1,0 +1,15 @@
+﻿.sidebar-container {
+    width: 250px;
+    height: 100vh;
+    background-color: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.regex-item {
+    cursor: grab;
+}

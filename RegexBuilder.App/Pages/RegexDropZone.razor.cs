@@ -5,7 +5,6 @@ namespace RegexBuilder.App.Pages
 {
     public partial class RegexDropZone : IAsyncDisposable
     {
-        // References to the JS module and the C# object
         private IJSObjectReference? module;
         private DotNetObjectReference<RegexDropZone>? objRef;
 
@@ -18,13 +17,12 @@ namespace RegexBuilder.App.Pages
         public void AddToken(string token)
         {
             DroppedTokens.Add(token);
-            StateHasChanged(); // Essential for Blazor to re-render the list
+            StateHasChanged();
         }
 
         private void RemoveToken(string token)
         {
             DroppedTokens.Remove(token);
-            // No StateHasChanged needed here if triggered by a Blazor @onclick
         }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -37,7 +35,6 @@ namespace RegexBuilder.App.Pages
             }
         }
 
-        // This method handles memory cleanup automatically
         public async ValueTask DisposeAsync()
         {
             if (module is not null)
