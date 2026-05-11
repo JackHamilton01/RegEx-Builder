@@ -1,18 +1,34 @@
-﻿@using RegexBuilder.App.Models
+﻿@using RegexBuilder.App.Enums
 
-<div class="sidebar-container">
-    <h3>RegEx Tokens</h3>
-    <hr />
+<div class="sidebar-container custom-scrollbar">
+    <div class="px-3 pt-4 pb-2">
+        <h5 class="fw-bold text-dark mb-1">Tokens</h5>
+        <p class="text-muted small">Drag to workspace</p>
+    </div>
     
-    <div class="list-group">
-        @foreach (RegexToken token in Tokens)
+    <div class="px-2">
+        @foreach (var group in Tokens.GroupBy(t => t.Category))
         {
-            <div class="list-group-item list-group-item-action regex-item"
-                 data-token="@token.Pattern"
-                 title="@token.Description">
-                <strong>@token.Name</strong>
-                <br />
-                <small class="text-muted">@token.Pattern</small>
+            <div class="category-section mb-4">
+                <div class="d-flex align-items-center mb-2 px-2">
+                    <span class="category-label text-uppercase">@group.Key</span>
+                </div>
+
+                @foreach (var token in group)
+                {
+                    @* Dynamic class based on Category *@
+                    <div class="token-card regex-item token-@token.Category.ToString().ToLower()"
+                         data-token="@token.Pattern"
+                         title="@token.Description">
+                        <div class="token-info">
+                            <span class="token-name">@token.Name</span>
+                            <code class="token-pattern">@token.Pattern</code>
+                        </div>
+                        <div class="token-drag-handle">
+                            <i class="bi bi-grip-vertical"></i>
+                        </div>
+                    </div>
+                }
             </div>
         }
     </div>

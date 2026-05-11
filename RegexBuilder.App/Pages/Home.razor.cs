@@ -5,6 +5,5 @@ namespace RegexBuilder.App.Pages
 {
     public partial class Home
     {
-
     }
 }

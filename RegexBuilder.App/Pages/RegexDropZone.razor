@@ -2,25 +2,38 @@
     <h2>RegEx Workspace</h2>
     <p class="text-muted">Drag tokens from the left and drop them here.</p>
 
-    <div id="drop-zone" class="border rounded d-flex align-content-start flex-wrap p-3"
-         style="min-height: 150px; width: 100%; border: 2px dashed #007bff !important; background-color: #f0f7ff; cursor: default;">
-    
-        @if (DroppedTokens.Count == 0)
+    @* Use a specific ID for the tokens to live in so sortable doesn't touch the placeholder *@
+    <div id="drop-zone" class="regex-canvas p-4" style="min-height: 200px;">
+        @if (RegexTokens.Count == 0)
         {
-            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-secondary" style="pointer-events: none;">
-                Drop items anywhere in this box...
+            <div id="placeholder-text" class="canvas-empty-state">
+                <i class="bi bi-plus-circle mb-2" style="font-size: 2rem; opacity: 0.3;"></i>
+                <span>Drag tokens here to build your pattern</span>
             </div>
         }
         else
         {
-            @foreach (var token in DroppedTokens)
+            @foreach (var token in RegexTokens)
             {
-                <div class="badge bg-primary p-2 m-1 shadow-sm" style="font-size: 1rem; cursor: move;">
-                    @token
-                    <button type="button" class="btn-close btn-close-white ms-2"
-                            style="font-size: 0.5rem;" @onclick="() => RemoveToken(token)"></button>
+                <div class="modern-badge regex-badge @GetCategoryClass(token)" data-token="@token">
+                    <code>@token</code>
+                    <button type="button" class="btn-remove" @onclick="() => RemoveToken(token)">×</button>
                 </div>
             }
         }
+    </div>
+
+    <div class="mt-4 p-3 result-container d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div class="d-flex align-items-center flex-wrap flex-grow-1">
+            <span class="result-label me-3">Generated Regex</span>
+            @* Added text-break and wrap-logic classes *@
+            <code id="regex-result" class="text-break overflow-hidden">
+                @string.Join(string.Empty, RegexTokens)
+            </code>
+        </div>
+    
+        <button class="btn-copy flex-shrink-0" @onclick="CopyResultToClipboard" title="Copy to clipboard">
+            <i class="bi bi-clipboard"></i>
+        </button>
     </div>
 </div>
