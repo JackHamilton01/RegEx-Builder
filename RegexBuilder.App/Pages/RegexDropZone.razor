@@ -28,7 +28,7 @@
             <span class="result-label me-3">Generated Regex</span>
             @* Added text-break and wrap-logic classes *@
             <code id="regex-result" class="text-break overflow-hidden">
-                @string.Join(string.Empty, RegexTokens)
+                @string.Join(string.Empty, RegexTokens.Select(r => r))
             </code>
         </div>
     

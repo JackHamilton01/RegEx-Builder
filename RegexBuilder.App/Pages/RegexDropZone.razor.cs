@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using RegexBuilder.App.Models;
+using RegexBuilder.App.Regex.Read;
 
 namespace RegexBuilder.App.Pages
 {
@@ -25,10 +27,21 @@ namespace RegexBuilder.App.Pages
 
 
         [JSInvokable]
-        public async Task AddToken(string token)
+        public void AddToken(string token)
         {
-            RegexTokens.Add(token);
-            StateHasChanged();
+            try
+            {
+                //RegexTokens.Add(token);
+                ParseRegex parseRegex = new();
+                RegexTokens.AddRange(parseRegex.ParseInput("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$").Select(t => t.Pattern));
+
+                StateHasChanged();
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
         }
 
         [JSInvokable]
@@ -52,13 +65,22 @@ namespace RegexBuilder.App.Pages
             }
         }
 
-        private string GetCategoryClass(string pattern)
+        private string GetCategoryClass(string regexToken)
         {
-            // You can expand this logic or move it to a Service
-            if (pattern.StartsWith("\\p")) return "token-unicode";
-            if (pattern.StartsWith("^") || pattern.StartsWith("$") || pattern.StartsWith("\\b")) return "token-anchor";
-            if (pattern.StartsWith("(?:") || pattern.StartsWith("(?<")) return "token-group";
-            if (pattern.Length > 5) return "token-validation"; // Broad guess for long patterns
+            if (string.IsNullOrEmpty(regexToken))
+            {
+                return "token-shorthand";
+            }
+
+            if (regexToken.StartsWith("\\p")) return "token-unicode";
+            if (regexToken.StartsWith("^") || regexToken.StartsWith("$") || regexToken.StartsWith("\\b")) return "token-anchor";
+            if (regexToken.StartsWith("(?:") || regexToken.StartsWith("(?<")) return "token-group";
+
+            if (regexToken.Length > 5)
+            {
+                return "token-validation";
+            }
+
             return "token-shorthand";
         }
 

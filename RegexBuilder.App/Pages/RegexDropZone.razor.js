@@ -28,14 +28,14 @@
             ui.placeholder.css('visibility', 'visible');
         },
         receive: function (event, ui) {
-            const tokenValue = $jq(ui.helper).data("token");
+            const tokenValue = $jq(ui.helper).attr("data-token");
             $jq(ui.helper).remove();
             dotNetHelper.invokeMethodAsync('AddToken', tokenValue);
         },
         stop: function (event, ui) {
             const newOrder = [];
             $jq("#drop-zone .regex-badge").each(function () {
-                newOrder.push($jq(this).data("token"));
+                newOrder.push($jq(this).attr("data-token"));
             });
             dotNetHelper.invokeMethodAsync('UpdateFullOrder', newOrder);
         }
