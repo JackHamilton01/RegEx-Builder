@@ -6,6 +6,8 @@
         Anchor,
         Unicode,
         Group,
-        Validation
+        Validation,
+        Basic,
+        Logic
     }
 }

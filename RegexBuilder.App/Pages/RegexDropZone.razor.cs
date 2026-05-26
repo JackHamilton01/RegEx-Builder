@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using RegexBuilder.App.Models;
+using RegexBuilder.App.Regex.Parse;
 using RegexBuilder.App.Regex.Read;
+using System.Text.Json;
 
 namespace RegexBuilder.App.Pages
 {
@@ -14,6 +16,10 @@ namespace RegexBuilder.App.Pages
         public required IJSRuntime JS { get; set; }
 
         private List<string> RegexTokens= new();
+
+        private string regexInput = string.Empty;
+
+        private RegexTokens regexTokens = new();
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
@@ -31,10 +37,7 @@ namespace RegexBuilder.App.Pages
         {
             try
             {
-                //RegexTokens.Add(token);
-                ParseRegex parseRegex = new();
-                RegexTokens.AddRange(parseRegex.ParseInput("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$").Select(t => t.Pattern));
-
+                RegexTokens.Add(token);
                 StateHasChanged();
             }
             catch (Exception ex)
@@ -91,6 +94,61 @@ namespace RegexBuilder.App.Pages
                 await module.DisposeAsync();
             }
             objRef?.Dispose();
+        }
+
+        private void HandleRegexChange()
+        {
+            RegexTokens = new List<string>();
+
+            if (string.IsNullOrWhiteSpace(regexInput))
+            {
+                return;
+            }
+
+            try
+            {
+                RegexNode rootNode = RegexParser.ParsePattern(regexInput);
+                RegexTokens = FlattenNodesForUI(rootNode);
+            }
+            catch (Exception ex)
+            {
+                RegexTokens.Add($"{{\"error\": true, \"message\": \"{ex.Message}\"}}");
+            }
+        }
+
+        private List<string> FlattenNodesForUI(RegexNode node)
+        {
+            List<string> flatList = new List<string>();
+
+            if (node.Type == NodeType.Sequence)
+            {
+                foreach (RegexNode child in node.Children)
+                {
+                    flatList.AddRange(FlattenNodesForUI(child));
+                }
+            }
+            else if (node.Type == NodeType.Quantified)
+            {
+                flatList.AddRange(FlattenNodesForUI(node.Children[0]));
+                flatList.Add(node.Value);
+            }
+            else if (node.Type == NodeType.Group)
+            {
+                flatList.Add(node.Value);
+
+                foreach (RegexNode child in node.Children)
+                {
+                    flatList.AddRange(FlattenNodesForUI(child));
+                }
+
+                flatList.Add(")");
+            }
+            else
+            {
+                flatList.Add(node.Value);
+            }
+
+            return flatList;
         }
     }
 }
