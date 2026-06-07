@@ -1,12 +1,12 @@
 ﻿namespace RegexBuilder.App.Regex.Parse
 {
-    public class RegexParser
+    public class RegexParser : IRegexParser
     {
-        private List<RegexToken> _tokens;
-        private int _position;
+        private List<RegexToken> tokens;
+        private int position;
 
         // Static helper to go straight from string to AST
-        public static RegexNode ParsePattern(string pattern)
+        public RegexNode ParsePattern(string pattern)
         {
             var tokens = RegexTokenizer.Tokenize(pattern);
             var parser = new RegexParser();
@@ -15,8 +15,8 @@
 
         public RegexNode Parse(List<RegexToken> tokens)
         {
-            _tokens = tokens;
-            _position = 0;
+            this.tokens = tokens;
+            position = 0;
             return ParseAlternation();
         }
 
@@ -94,20 +94,20 @@
         private bool Match(TokenType type)
         {
             if (IsAtEnd() || Peek().Type != type) return false;
-            _position++;
+            position++;
             return true;
         }
 
         private void Expect(TokenType type)
         {
             if (!Match(type))
-                throw new Exception($"Syntax Error: Expected {type} at position {_position}");
+                throw new Exception($"Syntax Error: Expected {type} at position {position}");
         }
 
-        private RegexToken Advance() => _tokens[_position++];
-        private RegexToken Peek() => _tokens[_position];
-        private RegexToken Previous() => _tokens[_position - 1];
-        private bool IsAtEnd() => _position >= _tokens.Count;
+        private RegexToken Advance() => tokens[position++];
+        private RegexToken Peek() => tokens[position];
+        private RegexToken Previous() => tokens[position - 1];
+        private bool IsAtEnd() => position >= tokens.Count;
 
         private NodeType MapTokenTypeToNodeType(TokenType tokenType)
         {

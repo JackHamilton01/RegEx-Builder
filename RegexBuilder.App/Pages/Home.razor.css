@@ -1,6 +1,6 @@
 ﻿
 .ui-draggable-dragging {
-    position: fixed !important; 
+    position: fixed !important;
     width: 250px !important;
     height: auto !important;
     z-index: 9999 !important;
@@ -172,3 +172,128 @@
     .btn-copy:active {
         transform: scale(0.95);
     }
+
+
+
+.sidebar-container {
+    width: 250px;
+    min-width: 250px; /* Prevents shrinking */
+    max-width: 250px; /* Prevents expanding */
+    flex: 0 0 250px; /* Standard way to lock flexbox item width */
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden !important; /* Prevents the horizontal scrollbar during drag */
+}
+
+.regex-item {
+    cursor: grab;
+}
+
+.ui-draggable-dragging {
+    width: 230px !important; /* Slightly smaller than sidebar for visual clarity */
+    background: white;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    pointer-events: none;
+}
+
+
+
+/* Sidebar Locks */
+.sidebar-container {
+    width: 280px;
+    min-width: 280px;
+    max-width: 280px;
+    flex: 0 0 280px;
+    background: #fdfdfd;
+    border-right: 1px solid #ececec;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden !important;
+}
+
+/* Base Card Style */
+.token-card {
+    background: #ffffff;
+    border: 1px solid #efefef;
+    border-left: 4px solid #dee2e6; /* Default accent */
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+    cursor: grab;
+}
+
+    .token-card:hover {
+        transform: translateX(4px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+/* Category Specific Themes */
+
+/* Shorthand - Blue */
+.token-shorthand {
+    border-left-color: #007aff;
+    background: rgba(0, 122, 255, 0.02);
+}
+
+    .token-shorthand:hover {
+        background: rgba(0, 122, 255, 0.05);
+    }
+
+/* Anchor - Green */
+.token-anchor {
+    border-left-color: #34c759;
+    background: rgba(52, 199, 89, 0.02);
+}
+
+    .token-anchor:hover {
+        background: rgba(52, 199, 89, 0.05);
+    }
+
+/* Unicode - Orange */
+.token-unicode {
+    border-left-color: #ff9500;
+    background: rgba(255, 149, 0, 0.02);
+}
+
+    .token-unicode:hover {
+        background: rgba(255, 149, 0, 0.05);
+    }
+
+/* Group - Purple */
+.token-group {
+    border-left-color: #af52de;
+    background: rgba(175, 82, 222, 0.02);
+}
+
+    .token-group:hover {
+        background: rgba(175, 82, 222, 0.05);
+    }
+
+/* Validation - Red */
+.token-validation {
+    border-left-color: #ff3b30;
+    background: rgba(255, 59, 48, 0.02);
+}
+
+    .token-validation:hover {
+        background: rgba(255, 59, 48, 0.05);
+    }
+
+/* Typography Polish */
+.token-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1c1c1e;
+    display: block;
+}
+
+.token-pattern {
+    font-size: 0.7rem;
+    color: #8e8e93;
+    font-family: 'Cascadia Code', monospace;
+}

@@ -1,0 +1,92 @@
+[
+    {
+        "Name": "Literal Text",
+        "Pattern": "abc",
+        "Category": "Basic",
+        "Description": "Matches the exact sequence of characters provided."
+    },
+    {
+        "Name": "Any Character",
+        "Pattern": ".",
+        "Category": "Basic",
+        "Description": "Matches any single character except a line break."
+    },
+    {
+        "Name": "Custom Set",
+        "Pattern": "[abc]",
+        "Category": "Basic",
+        "Description": "Matches any single character found inside the brackets."
+    },
+    {
+        "Name": "Custom Range",
+        "Pattern": "[a-z]",
+        "Category": "Basic",
+        "Description": "Matches any single character within the specified alphabetical or numeric range."
+    },
+    {
+        "Name": "Negated Set",
+        "Pattern": "[^abc]",
+        "Category": "Basic",
+        "Description": "Matches any single character that is NOT inside the brackets."
+    },
+    {
+        "Name": "Digit",
+        "Pattern": "\\d",
+        "Category": "Shorthand",
+        "Description": "Matches any single number (0-9)."
+    },
+    {
+        "Name": "Non-Digit",
+        "Pattern": "\\D",
+        "Category": "Shorthand",
+        "Description": "Matches any character that is not a number."
+    },
+    {
+        "Name": "Word Character",
+        "Pattern": "\\w",
+        "Category": "Shorthand",
+        "Description": "Matches any letter, number, or underscore."
+    },
+    {
+        "Name": "Whitespace",
+        "Pattern": "\\s",
+        "Category": "Shorthand",
+        "Description": "Matches spaces, tabs, and line breaks."
+    },
+    {
+        "Name": "Start of Line",
+        "Pattern": "^",
+        "Category": "Anchor",
+        "Description": "Asserts the position at the very beginning of a string or line."
+    },
+    {
+        "Name": "End of Line",
+        "Pattern": "$",
+        "Category": "Anchor",
+        "Description": "Asserts the position at the very end of a string or line."
+    },
+    {
+        "Name": "Word Boundary",
+        "Pattern": "\\b",
+        "Category": "Anchor",
+        "Description": "Matches the hidden position between a word character and a non-word character."
+    },
+    {
+        "Name": "Unicode Letter",
+        "Pattern": "\\p{L}",
+        "Category": "Unicode",
+        "Description": "Matches any letter from any language or script."
+    },
+    {
+        "Name": "Unicode Number",
+        "Pattern": "\\p{N}",
+        "Category": "Unicode",
+        "Description": "Matches any kind of numeric character from any language."
+    },
+    {
+        "Name": "OR",
+        "Pattern": "|",
+        "Category": "Logic",
+        "Description": "Matches the expression either on its left or its right side."
+    }
+]
